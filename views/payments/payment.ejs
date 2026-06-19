@@ -1,0 +1,59 @@
+<% layout("/layouts/boilerplate") %>
+
+    <h2>Complete Payment</h2>
+
+    <p>
+        Property:
+        <%= listing.title %>
+    </p>
+
+    <p>
+        Amount:
+        ₹<%= totalPrice %>
+    </p>
+
+    <button id="pay-btn" class="btn btn-danger">
+        Pay Now
+    </button>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+
+        var options = {
+            "key": "<%= process.env.RAZORPAY_KEY_ID %>",
+            "amount": "<%= order.amount %>",
+            "currency": "INR",
+            "name": "Wanderlust",
+            "description": "Booking Payment",
+
+            "order_id":
+                "<%= order.id %>",
+
+            "handler": function (response) {
+
+                window.location.href =
+                    "/listings/<%= listing._id %>/bookings/payment-success" +
+                    "?paymentId=" +
+                    response.razorpay_payment_id +
+                    "&listingId=<%= listing._id %>" +
+                    "&checkIn=<%= checkIn %>" +
+                    "&checkOut=<%= checkOut %>" +
+                    "&guests=<%= guests %>" +
+                    "&totalPrice=<%= totalPrice %>";
+            }
+        };
+
+        var rzp1 =
+            new Razorpay(options);
+
+        document
+            .getElementById("pay-btn")
+            .onclick = function (e) {
+
+                rzp1.open();
+
+                e.preventDefault();
+            }
+
+    </script>

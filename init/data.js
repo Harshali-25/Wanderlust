@@ -1,17 +1,5 @@
 const sampleListings = [
   {
-    title: "Cozy Beachfront Cottage",
-    description:
-      "Escape to this charming beachfront cottage for a relaxing getaway. Enjoy stunning ocean views and easy access to the beach.",
-    image: {
-      filename: "listingimage",
-      url: "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHRyYXZlbHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=800&q=60",
-    },
-    price: 1500,
-    location: "Malibu",
-    country: "United States",
-  },
-  {
     title: "Modern Loft in Downtown",
     description:
       "Stay in the heart of the city in this stylish loft apartment. Perfect for urban explorers!",
@@ -239,18 +227,18 @@ const sampleListings = [
     location: "Dubai",
     country: "United Arab Emirates",
   },
-  {
-    title: "Rustic Log Cabin in Montana",
-    description:
-      "Unplug and unwind in this cozy log cabin surrounded by the natural beauty of Montana.",
-    image: {
-      filename: "listingimage",
-      url: "https://unsplash.com/photos/river-and-mountain-ranges-under-white-clouds-UMJUr3st0AE",
-    },
-    price: 1100,
-    location: "Montana",
-    country: "United States",
-  },
+  // {
+  //   title: "Rustic Log Cabin in Montana",
+  //   description:
+  //     "Unplug and unwind in this cozy log cabin surrounded by the natural beauty of Montana.",
+  //   image: {
+  //     filename: "listingimage",
+  //     url: "https://unsplash.com/photos/river-and-mountain-ranges-under-white-clouds-UMJUr3st0AE",
+  //   },
+  //   price: 1100,
+  //   location: "Montana",
+  //   country: "United States",
+  // },
   {
     title: "Beachfront Villa in Greece",
     description:

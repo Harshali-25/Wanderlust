@@ -1,0 +1,62 @@
+<style>
+    .btn-view {
+        background-color: #fe424d;
+        color: #fff;
+    }
+
+    .btn-view:hover {
+        background-color: #fe424d;
+    }
+</style>
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="container d-flex justify-content-center">
+    <div style="width: 600px;" class="mt-4">
+
+        <h2 class="text-center mb-4">My Bookings</h2>
+
+        <% if(bookings.length > 0){ %>
+
+            <% bookings.forEach((booking)=> { %>
+
+                <div class="card p-4 mb-3">
+
+                    <h3 class="text-center mb-4">
+                        <%= booking.listing.title %>
+                    </h3>
+
+                    <p>
+                        <strong>Check In:</strong>
+                        <%= booking.checkIn.toDateString() %>
+                    </p>
+
+                    <p>
+                        <strong>Check Out:</strong>
+                        <%= booking.checkOut.toDateString() %>
+                    </p>
+
+                    <p>
+                        <strong>Total Price:</strong>
+                        ₹<%= booking.totalPrice.toLocaleString("en-IN") %>
+                    </p>
+
+                    <div class="text-center mt-3">
+                        <a href="/listings/<%= booking.listing._id %>"
+                           class="btn btn-danger">
+                            View Listing
+                        </a>
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <h4 class="text-center">No bookings found.</h4>
+
+        <% } %>
+
+    </div>
+</div>
