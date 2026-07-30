@@ -81,6 +81,7 @@ passport.deserializeUser(User.deserializeUser());
 
 // ------------------ LOCALS ------------------
 
+
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
@@ -89,6 +90,11 @@ app.use((req, res, next) => {
 });
 
 // ------------------ ROUTES ------------------
+
+
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
